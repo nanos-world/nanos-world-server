@@ -25,6 +25,8 @@
     password =               ""
     # nanos world server authentication token
     token =                  ""
+    # Tebex store secret key
+    tebex_secret =           ""
     # banned nanos account IDs
     banned_ids = [
 
