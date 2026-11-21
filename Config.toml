@@ -21,16 +21,14 @@
 [general]
     # max players
     max_players =            64
+    # extra connections accepted when full, to wait in the loading screen while a script holds them (Server.HoldConnection) - they don't count as players and only join when the script releases them - 0 refuses players when full
+    max_held_connections =   0
     # leave it blank for no password
     password =               ""
     # nanos world server authentication token
     token =                  ""
     # Tebex store secret key
     tebex_secret =           ""
-    # banned nanos account IDs
-    banned_ids = [
-
-    ]
 
 # game configurations
 [game]

@@ -1,0 +1,11 @@
+[[ban]]
+    steam_id =  "76561197960287930"
+    username =  "SomePlayer"
+    reason =    "cheating"
+    banned_at = 2026-11-20T15:04:05Z
+
+[[ban]]
+    steam_id =  "76561197983722570"
+    username =  "SyedMuhammad"
+    reason =    "infringing rules"
+    banned_at = 2026-10-20T10:09:05Z
