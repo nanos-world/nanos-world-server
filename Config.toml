@@ -6,7 +6,7 @@
     description =            ""
     # language (country code)
     language =               "global"
-    # server IP - we recommend leaving it 0.0.0.0 for default
+    # server IP - leave 0.0.0.0 to listen on every interface
     ip =                     "0.0.0.0"
     # server port (TCP and UDP)
     port =                   7777
