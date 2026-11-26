@@ -72,5 +72,7 @@
     max_send_rate =          512
     # max file transfer rate per client in KB/s (128 - max_send_rate) - limits file transfer bandwidth for each connected player - this will be limited by 'max_send_rate' setting
     max_file_transfer_rate = 512
+    # max HTTP file transfer rate in KB/s for all players together (0 or 128 - 1048576) - large files (1 MB and up by default) are downloaded through HTTP instead, without 'max_file_transfer_rate' - set it below your upload bandwidth to keep room for the gameplay traffic - (0) is unlimited
+    max_http_transfer_rate = 0
     # distance optimization level to improve network usage by reducing sync from distant actors (0 - 9) - (0) disables it, (4) is a good middle term, (9) is the most aggressive
     distance_optimization =  4
