@@ -6,29 +6,28 @@
     description =            ""
     # language (country code)
     language =               "global"
-    # server IP - leave 0.0.0.0 to listen on every interface
-    ip =                     "0.0.0.0"
-    # server port (TCP and UDP)
-    port =                   7777
-    # query port (UDP)
-    query_port =             7778
     # announce server in the master server list
     announce =               true
-    # true if should run as dedicated server or false to run as P2P - dedicated server requires port forwarding and provides the fastest connection - P2P will provide a fake IP to be used to connect but connection can be slower as it uses Steam Datagram Relay service
-    dedicated_server =       true
+
+# network configurations
+[network]
+    # server IP - leave 0.0.0.0 to listen on every interface
+    ip =                     "0.0.0.0"
+    # server port, TCP and UDP (1024 - 65535)
+    port =                   7777
+    # query port, UDP (1024 - 65535) - must be different from port
+    query_port =             7778
+    # false to accept players directly on ip:port (needs port forwarding, fastest connection) or true to accept them through Steam Datagram Relay with a Steam fake IP (no port forwarding, send rate limited to 1024 KB/s, no logo or HTTP loading screen)
+    steam_relay =            false
 
 # general configurations
 [general]
-    # max players
+    # max players (1 - 999)
     max_players =            64
-    # extra connections accepted when full, to wait in the loading screen while a script holds them (Server.HoldConnection) - they don't count as players and only join when the script releases them - 0 refuses players when full
+    # extra connections accepted when full (0 - 999), to wait in the loading screen while a script holds them with Server.HoldConnection() - they don't count as players and only join when the script releases them - (0) refuses players when full
     max_held_connections =   0
     # leave it blank for no password
     password =               ""
-    # nanos world server authentication token
-    token =                  ""
-    # Tebex store secret key
-    tebex_secret =           ""
 
 # game configurations
 [game]
@@ -47,11 +46,12 @@
     # loading-screen package to load (the loading screen will be displayed when players join your server)
     loading_screen =         ""
 
-# custom settings values
-# those values can be accessed through Server.GetCustomSettings() method from any package
-[custom_settings]
-    # my_setting_01 = "value"
-    # my_setting_02 = 123
+# vault configurations
+[vault]
+    # what to download from the Vault on startup - ("none") nothing extra, ("missing") the packages and maps that are not installed, ("update") also updates the installed packages, maps and asset packs that are outdated - missing asset packs are always loaded from the Vault (see full_assets)
+    download =               "missing"
+    # if to download missing asset packs fully instead of lean (lean only downloads their Assets.toml and players download them from the Vault when joining)
+    full_assets =            false
 
 # debug configurations
 [debug]
@@ -64,15 +64,28 @@
 
 # optimization configurations
 [optimization]
-    # server max tick rate in Hz (ticks per second) - higher is more responsive but uses more CPU - 30 Hz = 33ms per tick (default and recommended) - use with caution
+    # server max tick rate in Hz (ticks per second) (15 - 120) - higher is more responsive but uses more CPU - 30 Hz = 33ms per tick (default and recommended) - use with caution
     max_tick_rate =          30
     # max sync rate in Hz (syncs per second) (1 - 30) - controls the location/rotation/velocity actors synchronization rate from and to players - naturally limited by the tick rate
     max_sync_rate =          30
-    # max network send rate per client in KB/s (128 - 16.384) - recommended setting to the lowest needed value as higher rates may negatively impact the server performance when having players with bad connections - this only affects Dedicated Servers as P2P is naturally limited to 1.024 KB/s by Steam Datagram Relay service
-    max_send_rate =          512
+    # max network send rate per client in KB/s (128 - 16384) - recommended setting to the lowest needed value as higher rates may negatively impact the server performance when having players with bad connections - with steam_relay it is naturally limited to 1024 KB/s by Steam Datagram Relay service
+    max_send_rate =          2048
     # max file transfer rate per client in KB/s (128 - max_send_rate) - limits file transfer bandwidth for each connected player - this will be limited by 'max_send_rate' setting
-    max_file_transfer_rate = 512
+    max_file_transfer_rate = 2048
     # max HTTP file transfer rate in KB/s for all players together (0 or 128 - 1048576) - large files (1 MB and up by default) are downloaded through HTTP instead, without 'max_file_transfer_rate' - set it below your upload bandwidth to keep room for the gameplay traffic - (0) is unlimited
     max_http_transfer_rate = 0
     # distance optimization level to improve network usage by reducing sync from distant actors (0 - 9) - (0) disables it, (4) is a good middle term, (9) is the most aggressive
     distance_optimization =  4
+
+# secrets - never share these values (keep this section out of screenshots and support requests)
+[secrets]
+    # nanos world account access token, to download Vault resources you own - generate one at https://nanos-world.com/account/pat
+    token =                  ""
+    # Tebex store secret key, to sell in your server - see https://docs.nanos-world.com/docs/core-concepts/server-manual/monetization
+    tebex_secret =           ""
+
+# custom settings values
+# those values can be accessed through Server.GetCustomSettings() method from any package
+[custom_settings]
+    # my_setting_example_01 = "value"
+    # my_setting_example_02 = 123
